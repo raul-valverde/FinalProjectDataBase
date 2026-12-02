@@ -1,0 +1,18 @@
+# Alternativa: levantar SQL Server en Docker (si no se tiene instalado localmente)
+#   docker compose up -d
+#   .\ejecutar_todo.ps1 -Servidor "localhost,14333" -Usuario sa -Clave "Equipo7_Logistica!"
+# Luego conectarse desde SSMS a: localhost,14333  (usuario sa)
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: logistica-eq7-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Equipo7_Logistica!"   # contraseña solo para pruebas locales
+      MSSQL_PID: "Developer"
+    ports:
+      - "14333:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+volumes:
+  sqldata:
