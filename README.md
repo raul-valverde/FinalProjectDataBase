@@ -4,7 +4,7 @@ Base de datos en **Microsoft SQL Server** para una empresa de transporte y distr
 mercancías: solicitudes de envío, paquetes, rutas, vehículos, personal, estados y
 trazabilidad completa hasta la entrega.
 
-**Integrantes:** Raúl · Kellys · Steven · Nora · Lisot
+**Integrantes:** Raúl Valverde (líder) · Kellys Bellanger · Nora Obregon · Jesser Rodriguez
 **Asignatura:** Administración y Gestión de Bases de Datos
 
 ## Estructura del repositorio
@@ -50,3 +50,4 @@ docker compose up -d
 | `v1.0` | Diseño: tablas, claves y restricciones |
 | `v2.0` | Índices, triggers, procedimientos, vista y datos de prueba |
 | `v3.0` | Consultas de validación, pruebas de integridad, documentación y presentación |
+| `v3.1` | Integrantes del equipo actualizados en documento, presentación y guion |

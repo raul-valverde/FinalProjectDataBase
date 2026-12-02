@@ -2,7 +2,7 @@
    EQUIPO 7 - GESTIÓN DE LOGÍSTICA Y DISTRIBUCIÓN
    Script 01: Creación de la base de datos, tablas y restricciones
    Motor   : Microsoft SQL Server 2019 o superior (probado en SQL Server 2025)
-   Integrantes: Raúl, Kellys, Steven, Nora, Lisot
+   Integrantes: Raúl Valverde (líder), Kellys Bellanger, Nora Obregon, Jesser Rodriguez
    ===================================================================== */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
