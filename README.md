@@ -6,6 +6,7 @@ trazabilidad completa hasta la entrega.
 
 **Integrantes:** Raúl Valverde (líder) · Kellys Bellanger · Nora Obregon · Jesser Rodriguez  
 **Asignatura:** Administración y Gestión de Bases de Datos
+**Proyecto Final para Empresa de Logistica**
 
 ## Estructura del repositorio
 
