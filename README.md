@@ -4,7 +4,7 @@ Base de datos en **Microsoft SQL Server** para una empresa de transporte y distr
 mercancías: solicitudes de envío, paquetes, rutas, vehículos, personal, estados y
 trazabilidad completa hasta la entrega.
 
-**Integrantes:** Raúl Valverde (líder) · Kellys Bellanger · Nora Obregon · Jesser Rodriguez
+**Integrantes:** Raúl Valverde (líder) · Kellys Bellanger · Nora Obregon · Jesser Rodriguez  
 **Asignatura:** Administración y Gestión de Bases de Datos
 
 ## Estructura del repositorio
