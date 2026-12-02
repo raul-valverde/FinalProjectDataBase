@@ -51,3 +51,4 @@ docker compose up -d
 | `v2.0` | Índices, triggers, procedimientos, vista y datos de prueba |
 | `v3.0` | Consultas de validación, pruebas de integridad, documentación y presentación |
 | `v3.1` | Integrantes del equipo actualizados en documento, presentación y guion |
+| `v3.2` | Capturas reales de SSMS en la presentación y consultas de demostración |
