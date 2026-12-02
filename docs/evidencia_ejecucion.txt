@@ -1,0 +1,299 @@
+﻿==> Ejecutando 01_creacion_tablas.sql
+Changed database context to 'master'.
+Changed database context to 'LogisticaEq7'.
+Script 01 completado: 10 tablas creadas.
+==> Ejecutando 02_indices.sql
+Changed database context to 'LogisticaEq7'.
+Script 02 completado: índices creados.
+==> Ejecutando 03_triggers_procedimientos.sql
+Changed database context to 'LogisticaEq7'.
+Script 03 completado: triggers, procedimientos y vista creados.
+==> Ejecutando 04_datos_prueba.sql
+Changed database context to 'LogisticaEq7'.
+Script 04 completado: datos de prueba cargados.
+==> Ejecutando 05_consultas_validacion.sql
+Changed database context to 'LogisticaEq7'.
+A1. Tablas y cantidad de filas
+Tabla Filas
+----- -----
+Cliente 15
+Empleado 16
+Entrega 24
+Envio 40
+EstadoEnvio 6
+HistorialEstadoEnvio 167
+Paquete 80
+RecursoTransporte 8
+Ruta 13
+Ubicacion 12
+
+(10 rows affected)
+A2. Claves foráneas (relaciones)
+ClaveForanea TablaHija TablaPadre
+------------ --------- ----------
+FK_Empleado_Ubicacion Empleado Ubicacion
+FK_Entrega_Empleado Entrega Empleado
+FK_Entrega_Envio Entrega Envio
+FK_Envio_Cliente Envio Cliente
+FK_Envio_Destino Envio Ubicacion
+FK_Envio_Estado Envio EstadoEnvio
+FK_Envio_Origen Envio Ubicacion
+FK_Envio_Responsable Envio Empleado
+FK_Envio_Ruta Envio Ruta
+FK_Envio_UbicActual Envio Ubicacion
+FK_Historial_Envio HistorialEstadoEnvio Envio
+FK_Historial_EstadoAnterior HistorialEstadoEnvio EstadoEnvio
+FK_Historial_EstadoNuevo HistorialEstadoEnvio EstadoEnvio
+FK_Historial_Responsable HistorialEstadoEnvio Empleado
+FK_Historial_Ruta HistorialEstadoEnvio Ruta
+FK_Historial_Ubicacion HistorialEstadoEnvio Ubicacion
+FK_Paquete_Envio Paquete Envio
+FK_Ruta_Auxiliar Ruta Empleado
+FK_Ruta_Conductor Ruta Empleado
+FK_Ruta_Destino Ruta Ubicacion
+FK_Ruta_Origen Ruta Ubicacion
+FK_Ruta_Recurso Ruta RecursoTransporte
+
+(22 rows affected)
+A3. Resumen de restricciones por tipo
+TipoRestriccion Cantidad
+--------------- --------
+CHECK_CONSTRAINT 32
+DEFAULT_CONSTRAINT 16
+FOREIGN_KEY_CONSTRAINT 22
+PRIMARY_KEY_CONSTRAINT 10
+UNIQUE_CONSTRAINT 10
+
+(5 rows affected)
+A4. Índices adicionales (no generados por PK/UNIQUE)
+Tabla Indice type_desc EsUnico Filtro
+----- ------ --------- ------- ------
+Cliente UX_Cliente_Email NONCLUSTERED 1 ([Email] IS NOT NULL)
+Envio IX_Envio_Cliente_Fecha NONCLUSTERED 0 NULL
+Envio IX_Envio_Estado_Fecha NONCLUSTERED 0 NULL
+Envio IX_Envio_FechaSolicitud NONCLUSTERED 0 NULL
+HistorialEstadoEnvio IX_Historial_Envio_Fecha NONCLUSTERED 0 NULL
+Paquete IX_Paquete_Envio NONCLUSTERED 0 NULL
+Ruta UX_Ruta_AuxiliarActivo NONCLUSTERED 1 ([Estado]='ACTIVA' AND [AuxiliarID] IS NOT NULL)
+Ruta UX_Ruta_ConductorActivo NONCLUSTERED 1 ([Estado]='ACTIVA')
+Ruta UX_Ruta_RecursoActivo NONCLUSTERED 1 ([Estado]='ACTIVA')
+
+(9 rows affected)
+B1. Seguimiento por código
+EnvioID CodigoSeguimiento Cliente Origen Destino DestinatarioNombre FechaSolicitud Prioridad EstadoActual FechaUltimoEstado UbicacionLogica ResponsableOperativo RolResponsable CodigoRuta Vehiculo CantidadPaquetes PesoTotalKg VolumenTotalM3 FechaHoraEntrega
+------- ----------------- ------- ------ ------- ------------------ -------------- --------- ------------ ----------------- --------------- -------------------- -------------- ---------- -------- ---------------- ----------- -------------- ----------------
+5 LD7000100005 Boutique Moda Granada Managua Masaya Ricardo Téllez 2026-11-06 08:00:00 EXPRESS ENTREGADO 2026-11-07 10:00:00 Sucursal Masaya Ernesto Lacayo Vílchez CONDUCTOR R-2611-005 M 345-678 3 25.800 .1463 2026-11-07 10:00:00
+
+(1 rows affected)
+B2. Historial completo de un envío
+FechaHora EstadoAnterior EstadoNuevo UbicacionLogica Responsable Rol CodigoRuta Observacion
+--------- -------------- ----------- --------------- ----------- --- ---------- -----------
+2026-11-06 08:00:00 NULL RECIBIDO Centro de Distribución Managua Marta Jarquín Cruz SUPERVISOR NULL Solicitud recibida en ventanilla
+2026-11-06 11:00:00 RECIBIDO CLASIFICADO Centro de Distribución Managua Karla Morales Espinoza CLASIFICADOR NULL Paquetes pesados, medidos y etiquetados
+2026-11-06 16:00:00 CLASIFICADO EN_TRANSITO Centro de Distribución Managua Ernesto Lacayo Vílchez CONDUCTOR R-2611-005 Cargado en el vehículo de la ruta
+2026-11-06 22:00:00 EN_TRANSITO INCIDENCIA Sucursal Masaya Ernesto Lacayo Vílchez CONDUCTOR R-2611-005 Destinatario ausente en primer intento de entrega
+2026-11-07 04:00:00 INCIDENCIA EN_REPARTO Sucursal Masaya Ernesto Lacayo Vílchez CONDUCTOR R-2611-005 Incidencia resuelta, se reprograma el reparto
+2026-11-07 10:00:00 EN_REPARTO ENTREGADO Sucursal Masaya Ernesto Lacayo Vílchez CONDUCTOR R-2611-005 Entregado a Ricardo Téllez
+
+(6 rows affected)
+B3. Envíos de un cliente
+CodigoSeguimiento FechaSolicitud Estado
+----------------- -------------- ------
+LD7000100031 2026-11-30 02:00:00 EN_TRANSITO
+LD7000100016 2026-11-17 08:00:00 ENTREGADO
+LD7000100001 2026-11-02 08:00:00 ENTREGADO
+
+(3 rows affected)
+B4. Envíos por rango de fechas
+CodigoSeguimiento FechaSolicitud ClienteID Estado
+----------------- -------------- --------- ------
+LD7000100025 2026-11-29 08:00:00 11 EN_REPARTO
+LD7000100026 2026-11-29 11:00:00 3 EN_REPARTO
+LD7000100027 2026-11-29 14:00:00 10 EN_REPARTO
+LD7000100028 2026-11-29 17:00:00 2 EN_REPARTO
+LD7000100029 2026-11-29 20:00:00 9 EN_TRANSITO
+LD7000100030 2026-11-29 23:00:00 1 EN_TRANSITO
+LD7000100031 2026-11-30 02:00:00 8 EN_TRANSITO
+LD7000100032 2026-11-30 05:00:00 15 EN_TRANSITO
+LD7000100033 2026-11-30 08:00:00 7 CLASIFICADO
+LD7000100034 2026-11-30 11:00:00 14 CLASIFICADO
+LD7000100035 2026-11-30 14:00:00 6 CLASIFICADO
+LD7000100036 2026-11-30 17:00:00 13 RECIBIDO
+LD7000100037 2026-11-30 20:00:00 5 RECIBIDO
+LD7000100038 2026-11-30 23:00:00 12 RECIBIDO
+
+(14 rows affected)
+B5. Envíos por estado
+CodigoSeguimiento FechaSolicitud FechaUltimoEstado
+----------------- -------------- -----------------
+LD7000100029 2026-11-29 20:00:00 2026-11-30 04:00:00
+LD7000100030 2026-11-29 23:00:00 2026-11-30 07:00:00
+LD7000100031 2026-11-30 02:00:00 2026-11-30 10:00:00
+LD7000100032 2026-11-30 05:00:00 2026-11-30 13:00:00
+
+(4 rows affected)
+B6. Resumen por estado
+Estado Envios
+------ ------
+RECIBIDO 3
+CLASIFICADO 3
+EN_TRANSITO 4
+EN_REPARTO 4
+ENTREGADO 24
+INCIDENCIA 2
+
+(6 rows affected)
+B7. Paquetes de un envío
+NumeroPaquete Contenido TipoContenido PesoKg Dimensiones VolumenM3 ValorDeclarado EsFragil
+------------- --------- ------------- ------ ----------- --------- -------------- --------
+1 Teléfono celular ELECTRONICA .600 20.00 x 12.00 x 8.00 cm .0019 15000.00 1
+
+(1 rows affected)
+B8. Rutas activas
+CodigoRuta Origen Destino Placa TipoRecurso Conductor Auxiliar HoraSalidaReal EnviosEnRuta
+---------- ------ ------- ----- ----------- --------- -------- -------------- ------------
+R-2611-007 Managua León M 123-456 CAMION_LIGERO Roberto Mendoza Arias Kevin Somarriba Luna 2026-11-29 15:00:00 3
+R-2611-008 Managua Rivas M 345-678 PANEL Juan Pérez Obando Bryan Aguilar Gómez 2026-11-29 18:00:00 3
+R-2611-009 Matagalpa Jinotega MT 678-901 CAMION_LIGERO Miguel Castro Blandón Daniel Zeledón Molina 2026-11-29 21:00:00 2
+R-2611-010 Managua Bluefields M 456-789 CAMION_PESADO Ernesto Lacayo Vílchez NULL 2026-11-30 00:00:00 2
+
+(4 rows affected)
+B9. Entregas registradas
+CodigoSeguimiento FechaSolicitud FechaHoraEntrega HorasHastaEntrega NombreReceptor EntregadoPor
+----------------- -------------- ---------------- ----------------- -------------- ------------
+LD7000100001 2026-11-02 08:00:00 2026-11-03 10:00:00 26 Mario Obando Roberto Mendoza Arias
+LD7000100002 2026-11-03 08:00:00 2026-11-04 10:00:00 26 Lorena Pineda Juan Pérez Obando
+LD7000100003 2026-11-04 08:00:00 2026-11-05 10:00:00 26 Fernando Aráuz Francisco Rugama Silva
+LD7000100004 2026-11-05 08:00:00 2026-11-06 10:00:00 26 Claudia Herrera Luis García Toruño
+LD7000100005 2026-11-06 08:00:00 2026-11-07 10:00:00 26 Ricardo Téllez Ernesto Lacayo Vílchez
+LD7000100006 2026-11-07 08:00:00 2026-11-08 10:00:00 26 Valeria Chamorro Miguel Castro Blandón
+LD7000100007 2026-11-08 08:00:00 2026-11-09 10:00:00 26 Diego Lanuza Roberto Mendoza Arias
+LD7000100008 2026-11-09 08:00:00 2026-11-10 10:00:00 26 Paola Montoya Juan Pérez Obando
+LD7000100009 2026-11-10 08:00:00 2026-11-11 10:00:00 26 Héctor Blandón Francisco Rugama Silva
+LD7000100010 2026-11-11 08:00:00 2026-11-12 10:00:00 26 Andrea Castillo Luis García Toruño
+LD7000100011 2026-11-12 08:00:00 2026-11-13 10:00:00 26 Mario Obando Ernesto Lacayo Vílchez
+LD7000100012 2026-11-13 08:00:00 2026-11-14 10:00:00 26 Lorena Pineda Miguel Castro Blandón
+LD7000100013 2026-11-14 08:00:00 2026-11-15 10:00:00 26 Fernando Aráuz Roberto Mendoza Arias
+LD7000100014 2026-11-15 08:00:00 2026-11-16 10:00:00 26 Claudia Herrera Juan Pérez Obando
+LD7000100015 2026-11-16 08:00:00 2026-11-17 10:00:00 26 Ricardo Téllez Francisco Rugama Silva
+LD7000100016 2026-11-17 08:00:00 2026-11-18 10:00:00 26 Valeria Chamorro Luis García Toruño
+LD7000100017 2026-11-18 08:00:00 2026-11-19 10:00:00 26 Diego Lanuza Ernesto Lacayo Vílchez
+LD7000100018 2026-11-19 08:00:00 2026-11-20 10:00:00 26 Paola Montoya Miguel Castro Blandón
+LD7000100019 2026-11-20 08:00:00 2026-11-21 10:00:00 26 Héctor Blandón Roberto Mendoza Arias
+LD7000100020 2026-11-21 08:00:00 2026-11-22 10:00:00 26 Andrea Castillo Juan Pérez Obando
+LD7000100021 2026-11-22 08:00:00 2026-11-23 10:00:00 26 Mario Obando Francisco Rugama Silva
+LD7000100022 2026-11-23 08:00:00 2026-11-24 10:00:00 26 Lorena Pineda Luis García Toruño
+LD7000100023 2026-11-24 08:00:00 2026-11-25 10:00:00 26 Fernando Aráuz Ernesto Lacayo Vílchez
+LD7000100024 2026-11-25 08:00:00 2026-11-26 10:00:00 26 Claudia Herrera Miguel Castro Blandón
+
+(24 rows affected)
+B10. Envíos con incidencias
+CodigoSeguimiento FechaHora Observacion EstadoActual
+----------------- --------- ----------- ------------
+LD7000100005 2026-11-06 22:00:00 Destinatario ausente en primer intento de entrega ENTREGADO
+LD7000100017 2026-11-18 22:00:00 Destinatario ausente en primer intento de entrega ENTREGADO
+LD7000100039 2026-12-01 16:00:00 Destinatario ausente en primer intento de entrega INCIDENCIA
+LD7000100040 2026-12-01 19:00:00 Dirección incompleta: se contacta al destinatario INCIDENCIA
+
+(4 rows affected)
+B11. Top clientes
+NombreRazonSocial Envios PesoTotalKg
+----------------- ------ -----------
+Librería y Papelería Universal 3 73.650
+Boutique Moda Granada 3 67.300
+Repuestos Don Chepe 3 51.500
+Lucía Fernanda Reyes Mora 3 47.000
+Pedro Antonio Chavarría Díaz 3 38.000
+
+(5 rows affected)
+C1. Envíos sin paquetes (debe ser 0)
+EnviosSinPaquetes
+-----------------
+0
+
+(1 rows affected)
+C2. Envíos cuyo estado actual no coincide con el último registro del historial (debe ser 0)
+Inconsistencias
+---------------
+0
+
+(1 rows affected)
+C3. Envíos ENTREGADOS sin registro de entrega (debe ser 0)
+EntregadosSinEntrega
+--------------------
+0
+
+(1 rows affected)
+C4. Vehículos o conductores en más de una ruta activa (debe ser 0)
+Tipo ID RutasActivas
+---- -- ------------
+
+(0 rows affected)
+D1. Con índice IX_Envio_Cliente_Fecha
+CodigoSeguimiento FechaSolicitud
+----------------- --------------
+LD7000100031 2026-11-30 02:00:00
+LD7000100016 2026-11-17 08:00:00
+LD7000100001 2026-11-02 08:00:00
+
+(3 rows affected)
+Table 'Envio'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+D2. Forzando la tabla completa (sin índice)
+CodigoSeguimiento FechaSolicitud
+----------------- --------------
+LD7000100001 2026-11-02 08:00:00
+LD7000100016 2026-11-17 08:00:00
+LD7000100031 2026-11-30 02:00:00
+
+(3 rows affected)
+Table 'Envio'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+==> Ejecutando 06_pruebas_integridad.sql
+Changed database context to 'LogisticaEq7'.
+OK     -> Vehículo en dos rutas ACTIVAS
+        Error 2601: Cannot insert duplicate key row in object 'dbo.Ruta' with unique index 'UX_Ruta_RecursoActivo'. The duplicate key value is (1).
+OK     -> Conductor en dos rutas ACTIVAS
+        Error 2601: Cannot insert duplicate key row in object 'dbo.Ruta' with unique index 'UX_Ruta_ConductorActivo'. The duplicate key value is (1).
+OK     -> Activar ruta con vehículo ocupado
+        Error 2601: Cannot insert duplicate key row in object 'dbo.Ruta' with unique index 'UX_Ruta_RecursoActivo'. The duplicate key value is (3).
+OK     -> Auxiliar asignado como conductor
+        Error 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Ruta_Conductor". The conflict occurred in database "LogisticaEq7", table "dbo.Empleado".
+OK     -> Envío con origen = destino
+        Error 547: The INSERT statement conflicted with the CHECK constraint "CK_Envio_OrigenDestino". The conflict occurred in database "LogisticaEq7", table "dbo.Envio".
+OK     -> Envío con cliente inexistente
+        Error 547: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Envio_Cliente". The conflict occurred in database "LogisticaEq7", table "dbo.Cliente", column 'ClienteID'.
+OK     -> Paquete con peso negativo
+        Error 547: The INSERT statement conflicted with the CHECK constraint "CK_Paquete_Peso". The conflict occurred in database "LogisticaEq7", table "dbo.Paquete", column 'PesoKg'.
+OK     -> Paquete duplicado en el mismo envío
+        Error 2627: Violation of UNIQUE KEY constraint 'UQ_Paquete_Numero'. Cannot insert duplicate key in object 'dbo.Paquete'. The duplicate key value is (1, 1).
+OK     -> Código de seguimiento duplicado
+        Error 2627: Violation of UNIQUE KEY constraint 'UQ_Envio_CodigoSeguimiento'. Cannot insert duplicate key in object 'dbo.Envio'. The duplicate key value is (LD7000100001).
+OK     -> Saltar del estado RECIBIDO a EN_REPARTO
+        Error 50006: Transición no permitida. Flujo: RECIBIDO > CLASIFICADO > EN_TRANSITO > EN_REPARTO > ENTREGADO.
+OK     -> Cambiar estado de un envío ENTREGADO
+        Error 50021: El envío ya fue ENTREGADO; su estado no puede modificarse.
+OK     -> ENTREGADO sin registro en Entrega
+        Error 50022: No se puede marcar ENTREGADO sin registrar la entrega (use dbo.sp_RegistrarEntrega).
+OK     -> Eliminar registros del historial
+        Error 50030: El historial de estados es de solo lectura: no se permite modificarlo ni eliminarlo.
+OK     -> Incidencia sin observación
+        Error 50005: Para registrar una INCIDENCIA debe describirse en @Observacion.
+OK     -> Entregar un envío que está EN_TRANSITO
+        Error 50011: Solo se puede registrar la entrega de un envío que está EN_REPARTO.
+OK     -> Conductor sin número de licencia
+        Error 547: The INSERT statement conflicted with the CHECK constraint "CK_Empleado_Licencia". The conflict occurred in database "LogisticaEq7", table "dbo.Empleado".
+OK     -> Eliminar cliente con envíos
+        Error 547: The DELETE statement conflicted with the REFERENCE constraint "FK_Envio_Cliente". The conflict occurred in database "LogisticaEq7", table "dbo.Envio", column 'ClienteID'.
+ 
+Caso positivo: registrar envío y avanzarlo hasta ENTREGADO
+CodigoSeguimiento EstadoActual UbicacionLogica ResponsableOperativo FechaHoraEntrega
+----------------- ------------ --------------- -------------------- ----------------
+LD7000100043 ENTREGADO Centro de Distribución León Roberto Mendoza Arias 2026-12-02 15:24:32
+FechaHora Estado Observacion
+--------- ------ -----------
+2026-12-02 15:24:32 RECIBIDO NULL
+2026-12-02 15:24:32 CLASIFICADO NULL
+2026-12-02 15:24:32 EN_TRANSITO NULL
+2026-12-02 15:24:32 EN_REPARTO NULL
+2026-12-02 15:24:32 ENTREGADO Entregado a Ana Gutiérrez
+Caso positivo revertido (la base de datos queda igual).
+Base de datos LogisticaEq7 lista.
