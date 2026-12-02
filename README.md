@@ -21,6 +21,12 @@ trazabilidad completa hasta la entrega.
 | `docker-compose.yml` | Alternativa: SQL Server en Docker |
 | `docs/` | Documento técnico, diagrama, presentación, guion y evidencia de ejecución |
 
+## Requisitos
+
+- Microsoft SQL Server 2019 o superior (o Docker)
+- SQL Server Management Studio (SSMS) o la utilidad `sqlcmd`
+- PowerShell 5.1+ para `ejecutar_todo.ps1`
+
 ## Cómo ejecutar
 
 **Opción A – SSMS:** abrir y ejecutar (F5) los scripts `01` → `06` en orden.
