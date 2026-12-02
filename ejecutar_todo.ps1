@@ -1,7 +1,7 @@
 # =====================================================================
 # Equipo 7 - Ejecuta todos los scripts en orden contra SQL Server local.
 # Uso:  .\ejecutar_todo.ps1                      (instancia local, autenticación Windows)
-#       .\ejecutar_todo.ps1 -Servidor "localhost,1433" -Usuario sa -Clave "TuClave"   (Docker)
+#       .\ejecutar_todo.ps1 -Servidor "localhost,14333" -Usuario sa -Clave "TuClave"  (Docker)
 # =====================================================================
 param(
     [string]$Servidor = "localhost",
